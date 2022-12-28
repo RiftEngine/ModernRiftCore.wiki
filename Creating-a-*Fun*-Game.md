@@ -54,11 +54,13 @@ Directive GenerateDirective;
 Command StartCommand;
 ```
 
-Now, we'll override the `Initialize()` function and set the values of GenerateDirective and StartCommand
+Now, we'll set the values of GenerateDirective and StartCommand in the `Initialize()` function.
 
 ```cs
 public override void Initialize()
 {
+  configuration = new Configuration.ConfigurationBuilder().FromConfigFile("configuration.json").Build();
+
   GenerateDirective = new Directive(() => { GenerateNumber(1, 10); });
   StartCommand = new Command("start", "Starts a new game.", GenerateDirective);
 }
@@ -207,6 +209,8 @@ Here's what it should look like once you're done:
 ```cs
 public override void Initialize()
 {
+  configuration = new Configuration.ConfigurationBuilder().FromConfigFile("configuration.json").Build();
+
   mainSubroutine = new LoopSubroutine();
 
   GenerateDirective = new Directive(() => { GenerateNumber(1, 10); });
