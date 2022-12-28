@@ -33,4 +33,6 @@ ModernRift also introduces messages, a system that allows directives to be trigg
 The engine will broadcast a message once per command loop that contains `update`. Any directives in the MessageHandler that have the `update` trigger will be executed once every time a command finishes, directly after the game's `Update()` method is called.
 
 # Subroutines
-***TODO***
+ModernRift adds a feature called subroutines. These are classes that have their own Initialize, Start, Update, and End functions. You can think of them as miniature game classes that can be instantiated by directives. 
+
+An important difference, however, is that you *must* override *all* members of the `Subroutine` class, whereas you only need to override the members you want to in game classes.
