@@ -55,36 +55,28 @@ namespace Example01 {
 }
 ```
 
-Got it? Now, create the constructor method. Unfortunately, this is a step that is required when creating a game. We're working on removing it. Here's how your file should look:
+Got it? Now, you need to override the `Initialize()` method to set your configuration.
 
 ```cs
 using Rift.ModernRift.Core
 
 namespace Example01 {
   public class GameClass : Game {
-    public GameClass(Configuration config) : base(config) { }
+    public override void Initialize() {
+      configuration = new Configuration.ConfigurationBuilder().FromConfigFile("configuration.json").Build();
+    }
   }
-}
-```
-
-# Setting up the Engine
-If you haven't already, create a main class for your program and the static `Main` method inside. In the main method, create an instance of your configuration:
-
-```cs
-static void Main(string[] args)
-{
-  Configuration configuration = new Configuration.ConfigurationBuilder()
-    .FromConfigFile("configuration.json")
-    .Build();
 }
 ```
 
 *Remember to replace `configuration.json` with the name of your configuration file!*
 
-Now, you need to tell the engine what your game reference is. Put this line just after the line where you define your configuration (still in the main method):
+# Setting up the Engine
+
+Now, you need to tell the engine what your game reference is. If you haven't already, create your `static void Main()` method. Inside, add this line:
 
 ```cs
-Engine.GameReference = new GameClass(configuration);
+Engine.GameReference = new GameClass();
 ```
 
 *Remember to replace `GameClass` with the name of your game class!*
